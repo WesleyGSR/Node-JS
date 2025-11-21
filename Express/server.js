@@ -27,6 +27,10 @@ app.get("/produtos/:id", (req, res) => {
 app.use(express.json());
 app.post("/produtos", (req, res) => {
     const novoProduto = req.body;
+    if(!novoProduto){
+        res.status(400).json({message: "Dados do produto são obrigatórios"});
+        return;
+    }
     produtos.push(novoProduto);
     res.status(201).json(novoProduto);
 });
